@@ -1,36 +1,55 @@
-# [Project name]
+# Discord Bot
 
-_Replace the heading above with the project's name, and this line with one sentence describing what this app does for users._
+A Discord bot built with Node.js and discord.js v14. Supports slash commands with a modular command/event handler system.
 
 ## Run & Operate
 
-- `pnpm --filter @workspace/api-server run dev` — run the API server (port 5000)
-- `pnpm run typecheck` — full typecheck across all packages
-- `pnpm run build` — typecheck + build all packages
-- `pnpm --filter @workspace/api-spec run codegen` — regenerate API hooks and Zod schemas from the OpenAPI spec
-- `pnpm --filter @workspace/db run push` — push DB schema changes (dev only)
-- Required env: `DATABASE_URL` — Postgres connection string
+- `pnpm --filter @workspace/discord-bot run dev` — run the bot in watch mode (auto-restarts on file changes)
+- `pnpm --filter @workspace/discord-bot run start` — run the bot (production)
+- `pnpm --filter @workspace/discord-bot run deploy-commands` — register slash commands with Discord
+  - Set `GUILD_ID` secret for instant guild-scoped registration (dev)
+  - Omit `GUILD_ID` for global registration (up to 1 hour to propagate)
+
+## Required Secrets (Replit Secrets)
+
+| Key | Where to get it |
+|-----|----------------|
+| `DISCORD_TOKEN` | Discord Developer Portal → Bot → Token |
+| `CLIENT_ID` | Discord Developer Portal → General Information → Application ID |
+| `GUILD_ID` | (optional) Right-click your server in Discord → Copy Server ID (enable Dev Mode first) |
 
 ## Stack
 
-- pnpm workspaces, Node.js 24, TypeScript 5.9
-- API: Express 5
-- DB: PostgreSQL + Drizzle ORM
-- Validation: Zod (`zod/v4`), `drizzle-zod`
-- API codegen: Orval (from OpenAPI spec)
-- Build: esbuild (CJS bundle)
+- Node.js 24, JavaScript (ESM)
+- discord.js v14
+- dotenv for local secret loading
 
 ## Where things live
 
-_Populate as you build — short repo map plus pointers to the source-of-truth file for DB schema, API contracts, theme files, etc._
+- `artifacts/discord-bot/src/index.js` — bot entry point, loads commands & events
+- `artifacts/discord-bot/src/commands/` — slash command files (one export per file)
+- `artifacts/discord-bot/src/events/` — event handler files (one export per file)
+- `artifacts/discord-bot/src/deploy-commands.js` — registers slash commands with Discord API
 
-## Architecture decisions
+## Adding a new command
 
-_Populate as you build — non-obvious choices a reader couldn't infer from the code (3-5 bullets)._
+1. Create `artifacts/discord-bot/src/commands/<name>.js`
+2. Export `data` (SlashCommandBuilder) and `execute(interaction)` 
+3. Re-run `deploy-commands` to register it with Discord
 
-## Product
+## Adding a new event
 
-_Describe the high-level user-facing capabilities of this app once they exist._
+1. Create `artifacts/discord-bot/src/events/<event>.js`
+2. Export `name` (Events.X), `once` (boolean), and `execute(...args)`
+
+## Built-in commands
+
+| Command | Description |
+|---------|-------------|
+| `/ping` | Shows bot and API latency |
+| `/help` | Lists all available commands |
+| `/serverinfo` | Shows server details |
+| `/userinfo [user]` | Shows user account info |
 
 ## User preferences
 
@@ -38,8 +57,6 @@ _Populate as you build — explicit user instructions worth remembering across s
 
 ## Gotchas
 
-_Populate as you build — sharp edges, "always run X before Y" rules._
-
-## Pointers
-
-- See the `pnpm-workspace` skill for workspace structure, TypeScript setup, and package details
+- Always run `deploy-commands` after adding, renaming, or removing a slash command
+- Guild-scoped commands appear instantly; global commands can take up to 1 hour
+- `MessageContent` intent requires enabling "Message Content Intent" in the Developer Portal under Bot → Privileged Gateway Intents
