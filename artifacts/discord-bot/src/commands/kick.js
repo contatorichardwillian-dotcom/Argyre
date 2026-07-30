@@ -102,6 +102,5 @@ export async function execute(interaction) {
 
   await interaction.reply({
     content: `✅ **${target.user.username}** has been kicked.\n> **Reason:** ${reason}`,
-    ephemeral: true,
   });
 }

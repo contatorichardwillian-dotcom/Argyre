@@ -111,6 +111,5 @@ export async function execute(interaction) {
   const deleteNote = deleteDays > 0 ? ` (last ${deleteDays} day${deleteDays !== 1 ? 's' : ''} of messages deleted)` : '';
   await interaction.reply({
     content: `✅ **${targetUser.username}** has been banned.\n> **Reason:** ${reason}${deleteNote}`,
-    ephemeral: true,
   });
 }

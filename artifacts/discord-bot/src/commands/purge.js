@@ -51,5 +51,5 @@ export async function execute(interaction) {
     reply += ` (${skipped} skipped — messages older than 14 days cannot be bulk-deleted.)`;
   }
 
-  await interaction.reply({ content: reply, ephemeral: true });
+  await interaction.reply({ content: reply });
 }

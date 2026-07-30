@@ -110,6 +110,5 @@ export async function execute(interaction) {
 
   await interaction.reply({
     content: `✅ Embed sent in ${target}.`,
-    ephemeral: true,
   });
 }

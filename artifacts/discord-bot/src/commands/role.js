@@ -125,6 +125,5 @@ export async function execute(interaction) {
 
   await interaction.reply({
     content: `✅ **@${role.name}** has been ${verb} **${target.user.username}**.`,
-    ephemeral: true,
   });
 }

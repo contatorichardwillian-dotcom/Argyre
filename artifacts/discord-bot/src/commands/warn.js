@@ -84,6 +84,5 @@ export async function execute(interaction) {
 
   await interaction.reply({
     content: `✅ **${targetUser.username}** has been warned (warning **#${total}** in this server).\n> **Reason:** ${reason}`,
-    ephemeral: true,
   });
 }

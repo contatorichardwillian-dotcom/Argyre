@@ -154,6 +154,5 @@ export async function execute(interaction) {
   await interaction.reply({
     content:
       `✅ **${target.user.username}** has been timed out for **${humanDuration}** (expires ${until}).\n> **Reason:** ${reason}`,
-    ephemeral: true,
   });
 }

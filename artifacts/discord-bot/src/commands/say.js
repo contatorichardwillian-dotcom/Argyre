@@ -25,6 +25,5 @@ export async function execute(interaction) {
 
   await interaction.reply({
     content: `✅ Message sent in ${target}.`,
-    ephemeral: true,
   });
 }
