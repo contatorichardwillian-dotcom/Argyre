@@ -92,3 +92,22 @@ export function getWarnings(userId, guildId) {
 export function countWarnings(userId, guildId) {
   return getWarnings(userId, guildId).length;
 }
+
+/**
+ * Remove a warning by its UUID.
+ * @param {string} warningId
+ * @returns {object|null} The removed entry, or null if not found.
+ */
+export function removeWarning(warningId) {
+  const data = load();
+  for (const userId of Object.keys(data)) {
+    const idx = data[userId].findIndex(w => w.id === warningId);
+    if (idx !== -1) {
+      const [removed] = data[userId].splice(idx, 1);
+      if (data[userId].length === 0) delete data[userId];
+      save(data);
+      return removed;
+    }
+  }
+  return null;
+}
